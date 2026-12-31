@@ -405,3 +405,166 @@ tr:hover td {
   background: #f5fbf7;
 }
 
+
+/* =====================================
+   COMMIT 5 - DASHBOARD UI IMPROVEMENT
+===================================== */
+
+#tab-dashboard {
+  animation: dashboardFade .3s ease;
+}
+
+@keyframes dashboardFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dashboard header */
+#tab-dashboard .page-head {
+  margin-bottom: 22px;
+}
+
+#tab-dashboard .page-head h1 {
+  color: #0b1733;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+#tab-dashboard .page-head p {
+  margin-top: 6px;
+}
+
+/* Statistik cards */
+#tab-dashboard .stats {
+  gap: 18px;
+}
+
+#tab-dashboard .stat {
+  position: relative;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-top: 3px solid #047857;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#tab-dashboard .stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .09);
+}
+
+#tab-dashboard .stat strong {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0b1733;
+}
+
+#tab-dashboard .stat small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Dashboard panels */
+#tab-dashboard .card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+}
+
+#tab-dashboard .card h3 {
+  color: #0b1733;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* Grafik */
+#tab-dashboard .chart {
+  min-height: 190px;
+  padding: 12px 4px;
+}
+
+#tab-dashboard .chart i {
+  background: linear-gradient(180deg, #10b981, #047857);
+  min-height: 4px;
+  transition: height .3s ease;
+}
+
+#tab-dashboard .chart .col small {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Dashboard rows */
+#tab-dashboard .row {
+  padding: 11px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+#tab-dashboard .row:last-child {
+  border-bottom: 0;
+}
+
+#tab-dashboard .row strong {
+  color: #047857;
+}
+
+/* Filter tanggal */
+#tab-dashboard select,
+#tab-dashboard input[type="date"] {
+  border-radius: 10px;
+  min-height: 40px;
+  border-color: #dbe4e1;
+  background: #fff;
+}
+
+#tab-dashboard select:focus,
+#tab-dashboard input[type="date"]:focus {
+  border-color: #047857;
+  outline-color: #047857;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #tab-dashboard {
+    padding: 16px;
+  }
+
+  #tab-dashboard .page-head h1 {
+    font-size: 21px;
+  }
+
+  #tab-dashboard .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #tab-dashboard .stat {
+    padding: 14px;
+  }
+
+  #tab-dashboard .stat strong {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  #tab-dashboard .stats {
+    grid-template-columns: 1fr;
+  }
+
+  #tab-dashboard .page-head .inline {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
