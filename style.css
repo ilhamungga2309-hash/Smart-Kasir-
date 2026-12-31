@@ -189,3 +189,20 @@ td.act { text-align: right; white-space: nowrap; }
   .grid { max-height: 46vh; }
   .cart { position: sticky; bottom: 0; }
 }
+
+/* Tema emerald + navy & dashboard */
+:root { --brand: #047857; --brand-soft: #d1fae5; --bg: #f5f7fa; }
+.btn.primary:hover { background: #065f46; }
+.sidebar { background: #0b1733; }
+.sidebar .brand b { color: #34d399; }
+.tagline { display: block; font-size: 10px; color: #94a3b8; letter-spacing: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.stats.wide { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+.stat { border-top: 3px solid var(--brand); display: grid; gap: 4px; }
+.stat strong { font-size: 24px; color: #0b1733; }
+.stat span, .stat small { color: var(--muted); }
+.chart { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; min-height: 170px; }
+.chart .col { flex: 1; min-width: 34px; text-align: center; }
+.chart i { display: block; background: var(--brand); border-radius: 6px 6px 0 0; }
+.row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 600px) { .tagline { display: none; } }
