@@ -342,3 +342,66 @@ td.act { text-align: right; white-space: nowrap; }
   color: #6ee7b7;
   font-weight: 800;
 }
+
+
+/* COMMIT 03 - PREMIUM DASHBOARD */
+
+.content {
+  background: #f4f8f6;
+}
+
+.main,
+main {
+  color: #173b32;
+}
+
+.card,
+.stat-card,
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e1eee8;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(15, 70, 50, .05);
+  transition: .25s ease;
+}
+
+.card:hover,
+.stat-card:hover,
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(15, 70, 50, .09);
+}
+
+button:not(#nav button) {
+  transition: .2s ease;
+}
+
+button:not(#nav button):hover {
+  filter: brightness(.96);
+}
+
+input,
+select,
+textarea {
+  border-radius: 10px;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  background: #eff8f3;
+  color: #17634b;
+  font-weight: 700;
+}
+
+td, th {
+  padding: 13px 15px;
+}
+
+tr:hover td {
+  background: #f5fbf7;
+}
+
