@@ -206,3 +206,104 @@ td.act { text-align: right; white-space: nowrap; }
 .chart i { display: block; background: var(--brand); border-radius: 6px 6px 0 0; }
 .row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 600px) { .tagline { display: none; } }
+
+
+/* COMMIT 01 - PREMIUM EMERALD SIDEBAR */
+
+.sidebar {
+  background: linear-gradient(180deg, #073b32, #064b3d 55%, #05352e);
+  color: #e6f7ef;
+  padding: 24px 16px;
+  gap: 30px;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.sidebar .brand {
+  padding: 0 8px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.sidebar .brand b {
+  color: #55e0aa;
+}
+
+.sidebar .logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #10b981, #047857);
+  box-shadow: 0 5px 15px rgba(16,185,129,.25);
+  font-size: 21px;
+}
+
+#nav {
+  display: grid;
+  gap: 8px;
+}
+
+#nav button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #b9d8cb;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#nav button:hover {
+  background: rgba(255,255,255,.09);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+#nav button.active {
+  background: linear-gradient(110deg, #10b981, #059669);
+  border-color: rgba(255,255,255,.12);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(0,0,0,.15);
+}
+
+#nav button:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 3px;
+}
+
+.sidebar .me {
+  padding: 16px 8px 4px;
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.sidebar .me strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+.sidebar .me small {
+  display: block;
+  margin-top: 4px;
+  color: #8fc8ae;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+.sidebar .me .btn {
+  border-color: rgba(255,255,255,.2);
+  border-radius: 9px;
+  color: #fff;
+}
+
+.sidebar .me .btn:hover {
+  background: rgba(255,255,255,.12);
+}
+
