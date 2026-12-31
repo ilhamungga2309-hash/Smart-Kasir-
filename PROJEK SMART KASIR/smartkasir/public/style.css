@@ -1437,3 +1437,81 @@ table {
     min-height: 38px;
   }
 }
+
+/* =====================================
+   COMMIT 9 - DASHBOARD STATISTICS
+===================================== */
+
+#tab-dashboard {
+  width: 100%;
+}
+
+#d-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#d-body .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+#d-body .card.stat {
+  background: #ffffff;
+  border: 1px solid #e2e8e6;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.05);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+#d-body .card.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
+}
+
+#d-body .chart {
+  background: #ffffff;
+  border: 1px solid #e2e8e6;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+#d-body .row {
+  border-bottom: 1px solid #e2e8e6;
+  padding: 12px 0;
+}
+
+#d-body .row:last-child {
+  border-bottom: none;
+}
+
+#d-range,
+#d-date {
+  border: 1px solid #d1ded9;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #15201e;
+}
+
+@media (max-width: 900px) {
+  #d-body .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #d-body .stats {
+    grid-template-columns: 1fr;
+  }
+
+  #d-body .card.stat,
+  #d-body .chart {
+    padding: 15px;
+  }
+}
