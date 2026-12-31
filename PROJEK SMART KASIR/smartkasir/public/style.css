@@ -1306,3 +1306,55 @@ td.act {
     flex-wrap: wrap;
   }
 }
+
+
+/* Smartkasir - Emerald Theme */
+
+:root {
+  --bg: #f4f6f5;
+  --panel: #ffffff;
+  --ink: #15201e;
+  --muted: #62736f;
+  --line: #e2e8e6;
+  --brand: #059669;
+  --brand-ink: #ffffff;
+  --brand-soft: #d9f0ec;
+  --accent: #f59e0b;
+  --danger: #dc2626;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
