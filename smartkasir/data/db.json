@@ -1,0 +1,136 @@
+{
+  "settings": {
+    "storeName": "Toko Smartkasir",
+    "address": "Jl. Contoh No. 123, Bandar Lampung",
+    "phone": "0721-000000",
+    "taxRate": 11,
+    "footer": "Terima kasih sudah berbelanja!"
+  },
+  "users": [
+    {
+      "id": "12c987573844",
+      "username": "admin",
+      "name": "Administrator",
+      "role": "admin",
+      "password": "07a2a16468ccccec92e56fac7c85d7d9:5403edaab9fcada64f75c0ec46affad57d3a5105f1a3e4be72e31301cba9c9f3"
+    },
+    {
+      "id": "14a0d199760e",
+      "username": "kasir",
+      "name": "Kasir 1",
+      "role": "kasir",
+      "password": "30c764df805cac6abb74b1b9ab88c94a:4338882bbf190d26b1b6be905f97e59ef73491eaf3d9a70598995825a907f67d"
+    }
+  ],
+  "products": [
+    {
+      "id": "3f158b35f8e7",
+      "sku": "MIE001",
+      "name": "Indomie Goreng",
+      "category": "Makanan",
+      "price": 3500,
+      "stock": 120,
+      "active": true
+    },
+    {
+      "id": "a78ee845db22",
+      "sku": "MIE002",
+      "name": "Mie Sedaap Soto",
+      "category": "Makanan",
+      "price": 3300,
+      "stock": 90,
+      "active": true
+    },
+    {
+      "id": "5e3f1d0b85ee",
+      "sku": "BER001",
+      "name": "Beras Premium 5kg",
+      "category": "Sembako",
+      "price": 72000,
+      "stock": 25,
+      "active": true
+    },
+    {
+      "id": "bce36fd46d3f",
+      "sku": "MYK001",
+      "name": "Minyak Goreng 1L",
+      "category": "Sembako",
+      "price": 18500,
+      "stock": 40,
+      "active": true
+    },
+    {
+      "id": "7d09171d013d",
+      "sku": "GUL001",
+      "name": "Gula Pasir 1kg",
+      "category": "Sembako",
+      "price": 17500,
+      "stock": 35,
+      "active": true
+    },
+    {
+      "id": "88eea934a496",
+      "sku": "TEH001",
+      "name": "Teh Botol 450ml",
+      "category": "Minuman",
+      "price": 5000,
+      "stock": 60,
+      "active": true
+    },
+    {
+      "id": "21081ecb680f",
+      "sku": "AQU001",
+      "name": "Air Mineral 600ml",
+      "category": "Minuman",
+      "price": 3500,
+      "stock": 150,
+      "active": true
+    },
+    {
+      "id": "c1f41da56239",
+      "sku": "KOP001",
+      "name": "Kopi Sachet",
+      "category": "Minuman",
+      "price": 2000,
+      "stock": 200,
+      "active": true
+    },
+    {
+      "id": "0fa83311cd26",
+      "sku": "SBN001",
+      "name": "Sabun Mandi",
+      "category": "Kebersihan",
+      "price": 4500,
+      "stock": 70,
+      "active": true
+    },
+    {
+      "id": "c3c875917f2b",
+      "sku": "SMP001",
+      "name": "Shampoo Sachet",
+      "category": "Kebersihan",
+      "price": 1000,
+      "stock": 300,
+      "active": true
+    },
+    {
+      "id": "53e2d8cb002e",
+      "sku": "ROT001",
+      "name": "Roti Tawar",
+      "category": "Makanan",
+      "price": 16000,
+      "stock": 12,
+      "active": true
+    },
+    {
+      "id": "f9aa2c85e744",
+      "sku": "TLR001",
+      "name": "Telur Ayam 1kg",
+      "category": "Sembako",
+      "price": 29000,
+      "stock": 8,
+      "active": true
+    }
+  ],
+  "transactions": []
+}
