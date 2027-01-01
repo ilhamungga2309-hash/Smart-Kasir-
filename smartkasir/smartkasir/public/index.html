@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smartkasir</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 11h14l-1.5 9h-11zM12 8l1 3m7-3-1 3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <main id="view-login" class="login hidden">
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="brand brand-lg"><span class="logo">S</span><span>Smart<b>kasir</b></span></div>
+      <p class="muted">Catat pembelian, hitung total, proses pembayaran, dan cetak struk otomatis.</p>
+      <label>Username<input id="login-user" name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input id="login-pass" name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn primary block" type="submit">Masuk</button>
+      <p class="hint">Akun awal: <code>kasir</code> / <code>kasir123</code> &middot; <code>admin</code> / <code>admin123</code></p>
+    </form>
+  </main>
+
+  <!-- APLIKASI -->
+  <div id="view-app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">S</span><span>Smart<b>kasir</b></span></div>
+      <nav id="nav">
+        <button data-tab="pos" class="active">🛒 <span>Kasir</span></button>
+        <button data-tab="history">🧾 <span>Riwayat</span></button>
+        <button data-tab="products" data-admin>📦 <span>Produk &amp; Stok</span></button>
+        <button data-tab="reports" data-admin>📈 <span>Laporan</span></button>
+        <button data-tab="settings" data-admin>⚙️ <span>Pengaturan</span></button>
+      </nav>
+      <div class="me">
+        <div><strong id="me-name"></strong><small id="me-role"></small></div>
+        <button id="btn-logout" class="btn ghost small">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- KASIR -->
+      <section id="tab-pos" class="tab pos">
+        <div class="pos-left">
+          <div class="toolbar">
+            <input id="pos-search" type="search" placeholder="Cari nama / scan SKU, lalu Enter  (F2)" autocomplete="off">
+          </div>
+          <div id="pos-cats" class="chips"></div>
+          <div id="pos-grid" class="grid"></div>
+        </div>
+
+        <aside class="cart">
+          <header><h2>Keranjang</h2><button id="cart-clear" class="btn ghost small">Kosongkan</button></header>
+          <div id="cart-items" class="cart-items"></div>
+
+          <div class="cart-foot">
+            <div class="disc">
+              <label>Diskon
+                <span class="inline">
+                  <select id="disc-type"><option value="none">Tidak ada</option><option value="percent">Persen (%)</option><option value="amount">Nominal (Rp)</option></select>
+                  <input id="disc-value" type="number" min="0" inputmode="numeric" placeholder="0" disabled>
+                </span>
+              </label>
+            </div>
+
+            <dl class="sums">
+              <div><dt>Subtotal</dt><dd id="sum-sub">Rp 0</dd></div>
+              <div><dt>Diskon</dt><dd id="sum-disc">- Rp 0</dd></div>
+              <div><dt id="sum-tax-label">PPN</dt><dd id="sum-tax">Rp 0</dd></div>
+              <div class="grand"><dt>Total</dt><dd id="sum-total">Rp 0</dd></div>
+            </dl>
+
+            <div class="methods" id="methods">
+              <button data-m="cash" class="active">Tunai</button>
+              <button data-m="qris">QRIS</button>
+              <button data-m="debit">Debit</button>
+            </div>
+
+            <div id="cash-box">
+              <label>Uang diterima
+                <input id="paid" type="number" min="0" inputmode="numeric" placeholder="0">
+              </label>
+              <div id="quick" class="quick"></div>
+              <div class="change"><span>Kembalian</span><strong id="change">Rp 0</strong></div>
+            </div>
+
+            <label class="check"><input id="auto-print" type="checkbox"> Cetak struk otomatis setelah bayar</label>
+            <button id="btn-pay" class="btn primary block big" disabled>Bayar &amp; Cetak Struk <kbd>F9</kbd></button>
+            <p id="pay-error" class="error" role="alert"></p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- RIWAYAT -->
+      <section id="tab-history" class="tab hidden">
+        <header class="page-head"><h1>Riwayat Transaksi</h1>
+          <div class="inline">
+            <input type="date" id="h-from"><span>s/d</span><input type="date" id="h-to">
+            <button id="h-load" class="btn">Tampilkan</button>
+          </div>
+        </header>
+        <div class="card table-wrap"><table>
+          <thead><tr><th>No. Struk</th><th>Waktu</th><th>Kasir</th><th>Metode</th><th class="r">Total</th><th></th></tr></thead>
+          <tbody id="h-body"></tbody>
+        </table></div>
+      </section>
+
+      <!-- PRODUK -->
+      <section id="tab-products" class="tab hidden">
+        <header class="page-head"><h1>Produk &amp; Stok</h1>
+          <div class="inline"><input id="p-search" type="search" placeholder="Cari produk…"><button id="p-add" class="btn primary">+ Tambah produk</button></div>
+        </header>
+        <div class="card table-wrap"><table>
+          <thead><tr><th>SKU</th><th>Nama</th><th>Kategori</th><th class="r">Harga</th><th class="r">Stok</th><th></th></tr></thead>
+          <tbody id="p-body"></tbody>
+        </table></div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="tab-reports" class="tab hidden">
+        <header class="page-head"><h1>Laporan Penjualan</h1>
+          <div class="inline">
+            <input type="date" id="r-from"><span>s/d</span><input type="date" id="r-to">
+            <button id="r-load" class="btn">Tampilkan</button>
+          </div>
+        </header>
+        <div id="r-kpis" class="kpis"></div>
+        <div class="cols">
+          <div class="card"><h3>Penjualan per hari</h3><div id="r-chart" class="bars"></div></div>
+          <div class="card"><h3>Metode pembayaran</h3><div id="r-methods"></div></div>
+        </div>
+        <div class="cols">
+          <div class="card"><h3>Produk terlaris</h3><div id="r-top"></div></div>
+          <div class="card"><h3>Stok menipis (≤ 10)</h3><div id="r-low"></div></div>
+        </div>
+      </section>
+
+      <!-- PENGATURAN -->
+      <section id="tab-settings" class="tab hidden">
+        <header class="page-head"><h1>Pengaturan</h1></header>
+        <div class="cols">
+          <form id="s-form" class="card form">
+            <h3>Toko &amp; struk</h3>
+            <label>Nama toko<input name="storeName" required></label>
+            <label>Alamat<input name="address"></label>
+            <label>Telepon<input name="phone"></label>
+            <label>Tarif PPN (%)<input name="taxRate" type="number" min="0" max="100" step="0.5" required></label>
+            <label>Catatan kaki struk<input name="footer"></label>
+            <p id="s-msg" class="muted"></p>
+            <button class="btn primary">Simpan</button>
+          </form>
+          <div class="card">
+            <h3>Pengguna</h3>
+            <div id="u-list"></div>
+            <form id="u-form" class="form compact">
+              <h4>Tambah pengguna</h4>
+              <input name="name" placeholder="Nama lengkap" required>
+              <input name="username" placeholder="Username" required>
+              <input name="password" type="password" placeholder="Password (min. 6)" required minlength="6">
+              <select name="role"><option value="kasir">Kasir</option><option value="admin">Admin</option></select>
+              <p id="u-msg" class="error"></p>
+              <button class="btn">Tambah</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box"><div id="modal-body"></div></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <!-- Area cetak struk (hanya ini yang tampil saat print) -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
