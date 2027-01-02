@@ -40,7 +40,7 @@ class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 
-/* ---------------------------- Database ---------------------------- */
+/* ---------------------------- Database --------------------------- */
 function seed() {
   const p = (sku, name, category, price, stock) =>
     ({ id: uid(), sku, name, category, price, stock, active: true });
