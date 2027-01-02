@@ -80,8 +80,28 @@ async function boot() {
 
 /* ------------------------------ Navigasi ------------------------------ */
 function switchTab(name) {
-  $$('#nav button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-  $$('.tab').forEach((t) => t.classList.toggle('hidden', t.id !== 'tab-' + name));
+  // Sinkronkan status visual dan aksesibilitas pada menu navigasi.
+  $$('#nav button[data-tab]').forEach((button) => {
+    const isActive = button.dataset.tab === name;
+    button.classList.toggle('active', isActive);
+    if (isActive) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+
+  // Hanya tampilkan halaman yang dipilih.
+  $$('.tab').forEach((tab) => {
+    const isActive = tab.id === 'tab-' + name;
+    tab.classList.toggle('hidden', !isActive);
+    if (isActive) {
+      tab.classList.remove('tab-enter');
+      // Memicu ulang animasi ketika pengguna memilih menu yang sama.
+      void tab.offsetWidth;
+      tab.classList.add('tab-enter');
+    } else {
+      tab.classList.remove('tab-enter');
+    }
+  });
+
   if (name === 'pos') { renderPos(); $('#pos-search').focus(); }
   if (name === 'history') loadHistory();
   if (name === 'products') loadAdminProducts();

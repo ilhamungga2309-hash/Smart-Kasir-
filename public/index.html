@@ -26,12 +26,12 @@
   <div id="view-app" class="app hidden">
     <aside class="sidebar">
       <div class="brand"><span class="logo">S</span><span>Smart<b>kasir</b></span></div>
-      <nav id="nav">
-        <button data-tab="pos" class="active">🛒 <span>Kasir</span></button>
-        <button data-tab="history">🧾 <span>Riwayat</span></button>
-        <button data-tab="products" data-admin>📦 <span>Produk &amp; Stok</span></button>
-        <button data-tab="reports" data-admin>📈 <span>Laporan</span></button>
-        <button data-tab="settings" data-admin>⚙️ <span>Pengaturan</span></button>
+      <nav id="nav" aria-label="Navigasi utama">
+        <button type="button" data-tab="pos" class="active" aria-current="page" aria-label="Kasir" title="Kasir"><span class="nav-icon" aria-hidden="true">🛒</span><span>Kasir</span></button>
+        <button type="button" data-tab="history" aria-label="Riwayat" title="Riwayat"><span class="nav-icon" aria-hidden="true">🧾</span><span>Riwayat</span></button>
+        <button type="button" data-tab="products" data-admin aria-label="Produk dan Stok" title="Produk dan Stok"><span class="nav-icon" aria-hidden="true">📦</span><span>Produk &amp; Stok</span></button>
+        <button type="button" data-tab="reports" data-admin aria-label="Laporan" title="Laporan"><span class="nav-icon" aria-hidden="true">📈</span><span>Laporan</span></button>
+        <button type="button" data-tab="settings" data-admin aria-label="Pengaturan" title="Pengaturan"><span class="nav-icon" aria-hidden="true">⚙️</span><span>Pengaturan</span></button>
       </nav>
       <div class="me">
         <div><strong id="me-name"></strong><small id="me-role"></small></div>
