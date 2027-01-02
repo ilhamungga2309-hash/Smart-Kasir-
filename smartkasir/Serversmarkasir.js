@@ -17,7 +17,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_BODY = 1024 * 1024;
 
-/* ------------------------------ Util ------------------------------ */
+/* ----------------------------- Util ----------------------------- */
 const hashPassword = (password, salt = crypto.randomBytes(16).toString('hex')) =>
   `${salt}:${crypto.scryptSync(password, salt, 32).toString('hex')}`;
 
